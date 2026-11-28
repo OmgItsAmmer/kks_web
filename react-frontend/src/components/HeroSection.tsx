@@ -301,14 +301,6 @@ const HeroSection: React.FC = () => {
                 </Link>
               ))
             )}
-            {/* Show empty state if not enough collections */}
-            {!loading && sideCollections.length < 2 && (
-              Array.from({ length: 2 - sideCollections.length }).map((_, index) => (
-                <div key={`empty-${index}`} className={styles.sideBanner}>
-                  <div className={styles.sideImageSkeleton}></div>
-                </div>
-              ))
-            )}
           </div>
         </div>
 
@@ -362,32 +354,8 @@ const HeroSection: React.FC = () => {
                     </div>
                   </Link>
                 ))}
-                {/* Show empty placeholders if not enough collections */}
-                {visibleBottomCollections.length < 4 && !isExpanded && Array.from({ length: 4 - visibleBottomCollections.length }).map((_, index) => (
-                  <div key={`empty-${index}`} className={styles.categoryCard}>
-                    <div className={styles.cardImageWrapper}>
-                      <div className={styles.cardImageSkeleton}></div>
-                    </div>
-                    <div className={styles.cardContent}>
-                      <div className={styles.cardTitleSkeleton}></div>
-                      <div className={styles.cardPriceSkeleton}></div>
-                    </div>
-                  </div>
-                ))}
               </>
-            ) : (
-              Array.from({ length: 4 }).map((_, index) => (
-                <div key={`empty-${index}`} className={styles.categoryCard}>
-                  <div className={styles.cardImageWrapper}>
-                    <div className={styles.cardImageSkeleton}></div>
-                  </div>
-                  <div className={styles.cardContent}>
-                    <div className={styles.cardTitleSkeleton}></div>
-                    <div className={styles.cardPriceSkeleton}></div>
-                  </div>
-                </div>
-              ))
-            )}
+            ) : null}
           </div>
           
           {/* Expand/Collapse Button for Mobile */}
